@@ -17,31 +17,57 @@ export default function Products() {
   useEffect(() => {
     const urlCategory = params.get('category') || ''
     const scope = params.get('scope') || ''
-    if (urlCategory) {
-      setFilters((prev) => ({ ...prev, category: urlCategory }))
-    }
+    
+    // Handle scope (Phones or Electronics from Quick Menu in Layout)
     if (scope === 'phones') {
-      setFilters((prev) => ({ ...prev, category: 'Phones' }))
-    }
-    if (scope === 'electronics') {
-      setFilters((prev) => ({ ...prev, category: '' }))
+      setFilters((prev) => ({ ...prev, category: 'Phones', brand: '' }))
+    } else if (scope === 'electronics') {
+      // For electronics scope, don't set a specific category - let the scope filter handle it
+      setFilters((prev) => ({ ...prev, category: '', brand: '' }))
+    } else if (urlCategory) {
+      // Handle specific category selection
+      setFilters((prev) => ({ ...prev, category: urlCategory, brand: '' }))
     }
   }, [params])
 
-  const brands = Array.from(new Set(products.map((p) => p.brand))).sort()
+  // Reset brand filter when category changes if the selected brand doesn't exist in the new category
+  useEffect(() => {
+    if (filters.category && filters.brand) {
+      const brandExists = products.some(
+        (p) => p.category === filters.category && p.brand === filters.brand,
+      )
+      if (!brandExists) {
+        setFilters((prev) => ({ ...prev, brand: '' }))
+      }
+    }
+  }, [filters.category, filters.brand])
 
   const electronicsCategories = ['Phones', 'Tablets', 'Laptops', 'Wearables', 'Appliances']
+
+  // Get brands filtered by selected category - only show brands that have products in the selected category
+  const brands = useMemo(() => {
+    const categoryFiltered = filters.category
+      ? products.filter((p) => p.category === filters.category)
+      : products
+    return Array.from(new Set(categoryFiltered.map((p) => p.brand))).sort()
+  }, [filters.category])
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
       const matchesSearch = p.name.toLowerCase().includes(filters.search.toLowerCase())
       const scope = params.get('scope') || ''
-      const matchesScope =
-        scope === 'electronics'
-          ? electronicsCategories.includes(p.category) && !['Men Fashion', 'Women Fashion', 'Kids Fashion', 'Groceries'].includes(p.category)
-          : scope === 'phones'
-            ? p.category === 'Phones'
-            : true
+      
+      // Filter based on scope (quick menu from Layout)
+      const matchesScope = (() => {
+        if (scope === 'electronics') {
+          return electronicsCategories.includes(p.category)
+        }
+        if (scope === 'phones') {
+          return p.category === 'Phones'
+        }
+        return true
+      })()
+      
       const matchesCategory = filters.category ? p.category === filters.category : true
       const matchesBrand = filters.brand ? p.brand === filters.brand : true
       const matchesRating = filters.rating ? p.rating >= Number(filters.rating) : true
@@ -58,9 +84,21 @@ export default function Products() {
   }, [filters, params])
 
   const quickCategories = ['Phones', 'Tablets', 'Laptops', 'Wearables', 'Appliances', 'Men Fashion', 'Women Fashion', 'Kids Fashion']
+  
+  // Determine which categories to show based on current scope
+  const scope = params.get('scope') || ''
+  const visibleCategories = (() => {
+    if (scope === 'phones') {
+      return ['Phones']
+    }
+    if (scope === 'electronics') {
+      return ['Phones', 'Tablets', 'Laptops', 'Wearables', 'Appliances']
+    }
+    return quickCategories
+  })()
 
   const handleQuickCat = (cat) => {
-    setFilters((prev) => ({ ...prev, category: cat }))
+    setFilters((prev) => ({ ...prev, category: cat, brand: '' }))
     setParams({ category: cat })
   }
 
@@ -73,7 +111,7 @@ export default function Products() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {quickCategories.map((cat) => (
+        {visibleCategories.map((cat) => (
           <button
             key={cat}
             onClick={() => handleQuickCat(cat)}

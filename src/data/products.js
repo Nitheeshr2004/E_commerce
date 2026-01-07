@@ -294,25 +294,196 @@ const brandTemplates = {
   },
   FreshMart: {
     Groceries: [
+      // Vegetables
+      {
+        model: 'Fresh Tomatoes',
+        basePrice: 4.99,
+        images: ['https://images.unsplash.com/photo-1546095667-0c4c4e0e2a0e?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Organic Carrots',
+        basePrice: 3.49,
+        images: ['https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Red Onions',
+        basePrice: 2.99,
+        images: ['https://images.unsplash.com/photo-1618512496249-4e4b8b5b5b5b?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Potatoes',
+        basePrice: 3.99,
+        images: ['https://images.unsplash.com/photo-1518977822534-7049a61ee0c2?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Fresh Broccoli',
+        basePrice: 4.49,
+        images: ['https://images.unsplash.com/photo-1584270354949-c26b0d5b4a0c?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Bell Peppers',
+        basePrice: 5.99,
+        images: ['https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Fresh Spinach',
+        basePrice: 3.99,
+        images: ['https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Cucumbers',
+        basePrice: 2.49,
+        images: ['https://images.unsplash.com/photo-1604977049384-4c345f06fb46?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Fresh Lettuce',
+        basePrice: 2.99,
+        images: ['https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Cauliflower',
+        basePrice: 4.99,
+        images: ['https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80'],
+      },
+      // Fruits
+      {
+        model: 'Fresh Apples',
+        basePrice: 5.99,
+        images: ['https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Bananas',
+        basePrice: 3.99,
+        images: ['https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Oranges',
+        basePrice: 4.99,
+        images: ['https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Fresh Strawberries',
+        basePrice: 6.99,
+        images: ['https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Grapes',
+        basePrice: 7.99,
+        images: ['https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Mangoes',
+        basePrice: 8.99,
+        images: ['https://images.unsplash.com/photo-1605027990121-cf7363916e44?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Pineapple',
+        basePrice: 5.49,
+        images: ['https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Watermelon',
+        basePrice: 6.99,
+        images: ['https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Avocados',
+        basePrice: 7.49,
+        images: ['https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Kiwi',
+        basePrice: 5.99,
+        images: ['https://images.unsplash.com/photo-1602771833720-5084c893ec41?auto=format&fit=crop&w=800&q=80'],
+      },
+      // Household Essentials - Detergents
+      {
+        model: 'Tide Laundry Detergent',
+        basePrice: 12.99,
+        images: ['https://images.unsplash.com/photo-1625772299830-4c4c8e0b4c8e?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Ariel Detergent Powder',
+        basePrice: 11.99,
+        images: ['https://images.unsplash.com/photo-1625772299830-4c4c8e0b4c8e?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Surf Excel Detergent',
+        basePrice: 10.99,
+        images: ['https://images.unsplash.com/photo-1625772299830-4c4c8e0b4c8e?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Persil Laundry Detergent',
+        basePrice: 13.99,
+        images: ['https://images.unsplash.com/photo-1625772299830-4c4c8e0b4c8e?auto=format&fit=crop&w=800&q=80'],
+      },
+      // Household Essentials - Soaps
+      {
+        model: 'Dove Soap Bar',
+        basePrice: 4.99,
+        images: ['https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Lux Soap',
+        basePrice: 3.99,
+        images: ['https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Lifebuoy Soap',
+        basePrice: 2.99,
+        images: ['https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Pears Soap',
+        basePrice: 5.49,
+        images: ['https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=800&q=80'],
+      },
+      // Household Essentials - Cleaning Supplies
+      {
+        model: 'Lysol Disinfectant Spray',
+        basePrice: 8.99,
+        images: ['https://images.unsplash.com/photo-1584483766114-3c9a0d5a5a5a?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Clorox Bleach',
+        basePrice: 6.99,
+        images: ['https://images.unsplash.com/photo-1584483766114-3c9a0d5a5a5a?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Dish Soap',
+        basePrice: 3.49,
+        images: ['https://images.unsplash.com/photo-1584483766114-3c9a0d5a5a5a?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Glass Cleaner',
+        basePrice: 4.99,
+        images: ['https://images.unsplash.com/photo-1584483766114-3c9a0d5a5a5a?auto=format&fit=crop&w=800&q=80'],
+      },
+      {
+        model: 'Floor Cleaner',
+        basePrice: 7.99,
+        images: ['https://images.unsplash.com/photo-1584483766114-3c9a0d5a5a5a?auto=format&fit=crop&w=800&q=80'],
+      },
+      // Other Grocery Essentials
       {
         model: 'Organic Veggie Basket',
         basePrice: 39,
-        images: ['https://source.unsplash.com/featured/800x800/?organic,vegetable,basket&sig=101'],
+        images: ['https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80'],
       },
       {
         model: 'Breakfast Essentials Pack',
         basePrice: 29,
-        images: ['https://source.unsplash.com/featured/800x800/?breakfast,grocery,food&sig=102'],
+        images: ['https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=80'],
       },
       {
         model: 'Weekly Grocery Combo',
         basePrice: 59,
-        images: ['https://source.unsplash.com/featured/800x800/?grocery,shopping,basket&sig=103'],
+        images: ['https://images.unsplash.com/photo-1556910096-6f5e72db6803?auto=format&fit=crop&w=800&q=80'],
       },
       {
         model: 'Premium Fruit Box',
         basePrice: 45,
-        images: ['https://source.unsplash.com/featured/800x800/?fresh,fruit,box&sig=104'],
+        images: ['https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80'],
       },
     ],
   },
@@ -541,17 +712,48 @@ function buildBaseFromTemplates() {
       categoriesSet.add(category)
       items.forEach((item, idx) => {
         const id = `${brand[0].toLowerCase()}-${slugify(item.model)}-${idx + 1}`
-        const price = item.basePrice + (idx % 3) * 25
+        const price = category === 'Groceries' 
+          ? item.basePrice 
+          : item.basePrice + (idx % 3) * 25
         const rating = 4 + (idx % 10) * 0.05
-        const description = `${brand} ${item.model} in the ${category.toLowerCase()} lineup with premium build, vivid display, long battery life, and smooth performance.`
+        
+        // Determine type for groceries
+        let productType = category
+        if (category === 'Groceries' && item.type) {
+          productType = item.type
+        } else if (category === 'Groceries') {
+          // Auto-detect type from product name
+          const modelLower = item.model.toLowerCase()
+          if (modelLower.includes('tomato') || modelLower.includes('carrot') || modelLower.includes('onion') || 
+              modelLower.includes('potato') || modelLower.includes('broccoli') || modelLower.includes('pepper') ||
+              modelLower.includes('spinach') || modelLower.includes('cucumber') || modelLower.includes('lettuce') ||
+              modelLower.includes('cauliflower') || modelLower.includes('veggie') || modelLower.includes('vegetable')) {
+            productType = 'Vegetables'
+          } else if (modelLower.includes('apple') || modelLower.includes('banana') || modelLower.includes('orange') ||
+                     modelLower.includes('strawberry') || modelLower.includes('grape') || modelLower.includes('mango') ||
+                     modelLower.includes('pineapple') || modelLower.includes('watermelon') || modelLower.includes('avocado') ||
+                     modelLower.includes('kiwi') || modelLower.includes('fruit')) {
+            productType = 'Fruits'
+          } else if (modelLower.includes('detergent') || modelLower.includes('soap') || modelLower.includes('cleaner') ||
+                     modelLower.includes('bleach') || modelLower.includes('disinfectant') || modelLower.includes('dish')) {
+            productType = 'Household Essentials'
+          } else {
+            productType = 'Other Groceries'
+          }
+        }
+        
+        const description = category === 'Groceries' 
+          ? `${item.model} - Fresh and high-quality ${productType.toLowerCase()} for your daily needs.`
+          : `${brand} ${item.model} in the ${category.toLowerCase()} lineup with premium build, vivid display, long battery life, and smooth performance.`
+        
         results.push({
           id,
-          name: `${brand} ${item.model}`,
+          name: category === 'Groceries' ? item.model : `${brand} ${item.model}`,
           brand,
           price: Number(price.toFixed(2)),
           rating: Number(Math.min(4.9, rating).toFixed(1)),
           category,
-          type: category,
+          type: productType,
           images: item.images,
           description,
           featured: results.length < 24,

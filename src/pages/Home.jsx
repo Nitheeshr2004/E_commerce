@@ -72,7 +72,7 @@ export default function Home() {
                 Appliances
               </button>
               <button
-                onClick={() => navigate('/products?category=Groceries')}
+                onClick={() => navigate('/groceries')}
                 className="rounded-full border border-white/30 px-3 py-1 text-white/90 hover:bg-white/10 transition"
               >
                 Groceries

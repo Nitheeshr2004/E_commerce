@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import ProductCard from '../components/ProductCard'
 import { products } from '../data/products'
 
@@ -6,13 +6,29 @@ const applianceTypes = Array.from(
   new Set(products.filter((p) => p.category === 'Appliances').map((p) => p.type)),
 ).sort()
 
-const applianceBrands = Array.from(
-  new Set(products.filter((p) => p.category === 'Appliances').map((p) => p.brand)),
-).sort()
-
 export default function Appliances() {
   const [type, setType] = useState('')
   const [brand, setBrand] = useState('')
+
+  // Get brands filtered by selected type - only show brands that have products in the selected appliance type
+  const applianceBrands = useMemo(() => {
+    const typeFiltered = type
+      ? products.filter((p) => p.category === 'Appliances' && p.type === type)
+      : products.filter((p) => p.category === 'Appliances')
+    return Array.from(new Set(typeFiltered.map((p) => p.brand))).sort()
+  }, [type])
+
+  // Reset brand filter when type changes if the selected brand doesn't exist in the new type
+  useEffect(() => {
+    if (type && brand) {
+      const brandExists = products.some(
+        (p) => p.category === 'Appliances' && p.type === type && p.brand === brand,
+      )
+      if (!brandExists) {
+        setBrand('')
+      }
+    }
+  }, [type, brand])
 
   const filtered = useMemo(
     () =>

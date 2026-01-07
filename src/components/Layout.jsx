@@ -3,6 +3,7 @@ import { useCart } from '../context/CartContext'
 import { useWishlist } from '../context/WishlistContext'
 import { useCompare } from '../context/CompareContext'
 import { useAuth } from '../context/AuthContext'
+import ChatButton from './ChatButton'
 
 const navLinkClass =
   'px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 transition-colors'
@@ -18,7 +19,7 @@ export default function Layout() {
       <header className="sticky top-0 z-20 bg-white/90 backdrop-blur shadow-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link to="/" className="text-xl font-semibold text-primary">
-            ShopSphere
+            E-Kart
           </Link>
           <nav className="hidden gap-2 md:flex">
             <NavLink to="/" className={navLinkClass}>
@@ -32,6 +33,12 @@ export default function Layout() {
             </NavLink>
             <NavLink to="/wishlist" className={navLinkClass}>
               Wishlist
+            </NavLink>
+            <NavLink to="/contact" className={navLinkClass}>
+              Contact
+            </NavLink>
+            <NavLink to="/settings" className={navLinkClass}>
+              Settings
             </NavLink>
           </nav>
           <div className="flex items-center gap-3">
@@ -94,6 +101,9 @@ export default function Layout() {
             <Link to="/appliances" className="rounded-full bg-slate-100 px-3 py-1 hover:-translate-y-0.5 transition">
               Appliances
             </Link>
+            <Link to="/groceries" className="rounded-full bg-slate-100 px-3 py-1 hover:-translate-y-0.5 transition">
+              Groceries
+            </Link>
           </div>
         </div>
       </header>
@@ -101,6 +111,9 @@ export default function Layout() {
       <main className="mx-auto max-w-6xl px-4 py-8">
         <Outlet />
       </main>
+
+      {/* Floating Chat Button */}
+      <ChatButton />
 
       <footer className="border-t bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
@@ -112,9 +125,9 @@ export default function Layout() {
             <a href="#terms" className="hover:text-primary">
               Terms
             </a>
-            <a href="#support" className="hover:text-primary">
-              Support
-            </a>
+            <Link to="/contact" className="hover:text-primary">
+              Contact Us
+            </Link>
           </div>
         </div>
       </footer>
